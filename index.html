@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>facenote</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.box {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+  padding: 24px;
+  width: 360px;
+  text-align: center;
+}
+.logo {
+  color: #1877f2;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #1877f2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-green {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #42b72a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">facenote</div>
+  <button class="btn" id="btn-login">Se connecter</button>
+  <button class="btn-green" id="btn-reg">Créer un compte</button>
+</div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+  "https://zxeryidhckoirpqwxzap.supabase.co",
+  "sb_publishable_gRvs8q8TDlVru-kA-Z8rUQ_VVpoxUJm"
+);
+
+document.getElementById('btn-reg').addEventListener('click', async () => {
+  const email = prompt('Ton email :');
+  const pass = prompt('Ton mot de passe :');
+  if (!email || !pass) return;
+  const { error } = await supabase.auth
+    .signUp({ email, password: pass });
+  if (error) alert(error.message);
+  else alert('Compte créé !');
+});
+
+document.getElementById('btn-login').addEventListener('click', async () => {
+  const email = prompt('Ton email :');
+  const pass = prompt('Ton mot de passe :');
+  if (!email || !pass) return;
+  const { error } = await supabase.auth
+    .signInWithPassword({ email, password: pass });
+  if (error) alert(error.message);
+  else alert('Connecté !');
+});
+</script>
+</body>
+</html>   
